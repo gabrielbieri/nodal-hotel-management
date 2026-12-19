@@ -1,3 +1,7 @@
+import hospedes
+import quartos
+import hospedagens
+
 def main():
     while True:
         print("\n================================")
@@ -17,11 +21,15 @@ def main():
             break
         elif opcao == "1": 
             print("Opção selecionada: Hóspedes")
+            hospedes.menu_hospedes()
         elif opcao == "2":
             print("Opção selecionada: Quartos")
+            quartos.menu_quartos()
         elif opcao == "3":
             print("Opção selecionada: Hospedagens")
+            hospedagens.menu_hospedagens()
         else:
             print("Opção inválida.")
 
-main()
+if __name__ == "__main__":
+    main()
