@@ -1,4 +1,4 @@
-def menu_hospedes():
+def menu_hospedes(lista_hospedes):
     while True:
         print("\n================================")
         print("    GERENCIAMENTO DE HÓSPEDES")
@@ -18,11 +18,184 @@ def menu_hospedes():
             return
         elif opcao == "1":
             print("Opção selecionada: Cadastrar hóspedes")
+            cadastrar_hospede(lista_hospedes)
         elif opcao == "2":
             print("Opção selecionada: Listar hóspedes")
         elif opcao == "3":
             print("Opção selecionada: Buscar hóspede")
         elif opcao == "4":
             print("Opção selecionada: Atualizar hóspede")
+        else:
+            print("Opção inválida.")
+
+def cadastrar_hospede(lista_hospedes):
+    while True:
+        print("\n================================")
+        print("      CADASTRO DE HÓSPEDES")
+        print("================================")
+
+        nome = solicitar_nome()
+        documento = solicitar_documento(lista_hospedes)
+        telefone = solicitar_telefone()
+        
+        id_hospede = len(lista_hospedes) + 1
+
+        cadastro = {
+            "id": id_hospede,
+            "nome": nome,
+            "documento": documento,
+            "telefone": telefone
+        }
+
+        while True:
+            print("\n================================")
+            print("       REVISÃO DO CADASTRO")
+            print("================================")
+
+            mostrar_cadastro(cadastro)
+
+            print("\n1 - Confirmar cadastro")
+            print("2 - Alterar informações")
+            print("3 - Recomeçar cadastro")
+            print("0 - Cancelar cadastro")
+            opcao = input("\nSelecione uma opção: ").strip()
+
+            if opcao == "1":
+                lista_hospedes.append(cadastro)
+                print("\nHóspede cadastrado com sucesso!")
+                print(f"Identificador: {id_hospede}")
+                return
+            elif opcao == "2":
+                alterar_campo_cadastro(cadastro, lista_hospedes)
+            elif opcao == "3":
+                break
+            elif opcao == "0":
+                print("\nCadastro cancelado.")
+                return
+            else:
+                print("Opção inválida.")
+
+
+
+def solicitar_nome():
+    while True:
+        nome = input("\nNome completo: ").strip()
+        
+        if validar_nome(nome):
+            return nome
+        print("Nome inválido. Use apenas letras, espaços, hífens ou apóstrofos (mínimo de 2 letras).")
+
+
+
+def solicitar_documento(lista_hospedes):
+    while True:
+        documento = input("\nDocumento: ").strip().upper()
+
+        if not validar_documento(documento):
+            print("Documento inválido. Use o formato DOC-001.")
+            continue
+
+        hospede_existente = buscar_hospede_por_documento(lista_hospedes, documento)
+
+        if hospede_existente is None:
+            return documento
+        
+        mostrar_cadastro(hospede_existente)
+        print("\nJá existe um hóspede cadastrado com esse documento.")
+
+
+
+def solicitar_telefone():
+    while True:
+        telefone = normalizar_telefone(input("\nTelefone: "))
+
+        if validar_telefone(telefone):
+            return telefone
+        print("Telefone inválido. Informe o DDD e o número (10 ou 11 dígitos).")
+
+
+
+def validar_nome(nome):
+    nome = nome.strip()
+    if len(nome) < 2:
+        return False
+
+    if not nome[0].isalpha() or not nome[-1].isalpha():
+        return False
+
+    for i in range(1, len(nome) - 1):
+        if nome[i] in "-'":
+            if not nome[i - 1].isalpha() or not nome[i + 1].isalpha():
+                return False
+            
+    apenas_letras = nome.replace(" ", "").replace("-", "").replace("'", "")
+
+    return len(apenas_letras) >= 2 and apenas_letras.isalpha()
+
+
+
+def validar_documento(documento):
+    documento = documento.strip().upper()
+
+    if len(documento) != 7:
+        return False
+
+    if not documento.startswith("DOC-"):
+        return False
+
+    numeros = documento[4:]
+
+    return numeros.isdigit() and numeros.isascii()
+
+
+
+def normalizar_telefone(telefone):
+    telefone = telefone.strip()
+
+    for caractere in "()- ":
+        telefone = telefone.replace(caractere, "")
+    return telefone
+
+def validar_telefone(telefone):
+    return len(telefone) in (10, 11) and telefone.isdigit() and telefone.isascii()
+
+
+
+def buscar_hospede_por_documento(lista_hospedes, documento):
+    documento = documento.strip().upper()
+    for hospede in lista_hospedes:
+        if hospede["documento"] == documento:
+            return hospede
+    return None 
+
+
+
+def mostrar_cadastro(hospede):
+    print(f"\nID: {hospede['id']}")
+    print(f"Nome: {hospede['nome']}")
+    print(f"Documento: {hospede['documento']}")
+    print(f"Telefone: {hospede['telefone']}")
+
+
+
+def alterar_campo_cadastro(cadastro, lista_hospedes):
+    while True:
+        print("\n1 - Alterar nome")
+        print("2 - Alterar documento")
+        print("3 - Alterar telefone")
+        print("0 - Voltar à revisão")
+        opcao = input("\nSelecione a opção: ").strip()
+
+        if opcao == "1":
+            cadastro['nome'] = solicitar_nome()
+            return
+        elif opcao == "2":
+            cadastro['documento'] = solicitar_documento(lista_hospedes)
+            return
+        elif opcao == "3":
+            cadastro['telefone'] = solicitar_telefone()
+            return
+        elif opcao == "0":
+            return
         else:
             print("Opção inválida.")

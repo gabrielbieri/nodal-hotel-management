@@ -3,6 +3,9 @@ import quartos
 import hospedagens
 
 def main():
+
+    lista_hospedes = []
+
     while True:
         print("\n================================")
         print("      NODAL HOTEL MANAGEMENT")
@@ -21,7 +24,7 @@ def main():
             break
         elif opcao == "1": 
             print("Opção selecionada: Hóspedes")
-            hospedes.menu_hospedes()
+            hospedes.menu_hospedes(lista_hospedes)
         elif opcao == "2":
             print("Opção selecionada: Quartos")
             quartos.menu_quartos()
