@@ -21,12 +21,18 @@ def menu_hospedes(lista_hospedes):
             cadastrar_hospede(lista_hospedes)
         elif opcao == "2":
             print("Opção selecionada: Listar hóspedes")
+            listar_hospedes(lista_hospedes)
         elif opcao == "3":
             print("Opção selecionada: Buscar hóspede")
         elif opcao == "4":
             print("Opção selecionada: Atualizar hóspede")
         else:
             print("Opção inválida.")
+
+
+
+
+
 
 def cadastrar_hospede(lista_hospedes):
     while True:
@@ -199,3 +205,24 @@ def alterar_campo_cadastro(cadastro, lista_hospedes):
             return
         else:
             print("Opção inválida.")
+
+
+
+
+
+def listar_hospedes(lista_hospedes):
+    if not lista_hospedes:
+        print('\nNão há registros encontrados.')
+        return
+    
+    print("\n================================================================")
+    print("                    HÓSPEDES CADASTRADOS")
+    print("================================================================")
+
+    print(f"\n{'ID':<5}{'Nome':<30}{'Documento':<14}{'Telefone':<15}")
+    print("-" * 64)
+
+    for cadastro in lista_hospedes:
+        print(f"{cadastro['id']:<5}{cadastro['nome']:<30.27s}{cadastro['documento']:<14}{cadastro['telefone']:<15}")
+    print("-" * 64)
+    print(f"Total de hóspedes: {len(lista_hospedes)}")
