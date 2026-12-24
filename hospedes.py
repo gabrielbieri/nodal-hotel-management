@@ -24,6 +24,7 @@ def menu_hospedes(lista_hospedes):
             listar_hospedes(lista_hospedes)
         elif opcao == "3":
             print("Opção selecionada: Buscar hóspede")
+            buscar_hospede(lista_hospedes)
         elif opcao == "4":
             print("Opção selecionada: Atualizar hóspede")
         else:
@@ -226,3 +227,124 @@ def listar_hospedes(lista_hospedes):
         print(f"{cadastro['id']:<5}{cadastro['nome']:<30.27s}{cadastro['documento']:<14}{cadastro['telefone']:<15}")
     print("-" * 64)
     print(f"Total de hóspedes: {len(lista_hospedes)}")
+
+
+
+
+
+def buscar_hospede(lista_hospedes):
+    if not lista_hospedes:
+        print("Não há registros encontrados")
+        return
+    while True:
+        print("\n================================")
+        print("       BUSCA DE HÓSPEDES")
+        print("================================")
+
+        print("\n1 - Buscar por identificador")
+        print("2 - Buscar por documento")
+        print("3 - Buscar por nome")
+        print("4 - Buscar por telefone")
+        print("0 - Voltar ao menu de hóspedes")
+        opcao = input("\nSelecione uma opção: ").strip()
+
+        if opcao == "0":
+            return
+        elif opcao == "1":
+            while True:
+                id_hospede = input("Informe o ID: ").strip()
+                if not (id_hospede.isdigit() and id_hospede.isascii()):
+                    print("ID inválido.")
+                    continue
+                id_hospede = int(id_hospede)
+                if id_hospede <= 0:
+                    print("ID inválido.")
+                    continue
+                hospede = buscar_hospede_por_id(lista_hospedes, id_hospede)
+                if hospede is None:
+                    resultado = []
+                else:
+                    resultado = [hospede]
+                break
+        elif opcao == "2":
+            while True:
+                documento = input("Informe o documento: ").strip().upper()
+
+                if not validar_documento(documento):
+                    print("Documento inválido.")
+                    continue
+
+                hospede = buscar_hospede_por_documento(lista_hospedes, documento)
+                if hospede is None:
+                    resultado = []
+                else:
+                    resultado = [hospede]
+                break
+        elif opcao == "3":
+            while True:
+                nome = input("Informe o nome: ").strip()
+
+                if not nome:
+                    print("Nome inválido.")
+                    continue
+
+                resultado = buscar_hospede_por_nome(lista_hospedes, nome)
+                break
+        elif opcao == "4":
+            while True:
+                telefone = normalizar_telefone(input("Informe o telefone: "))
+
+                if not validar_telefone(telefone):
+                    print("Telefone inválido.")
+                    continue
+
+                resultado = buscar_hospede_por_telefone(lista_hospedes, telefone)
+                break
+        else:
+            print("Opção inválida.")
+            continue
+
+        apresentar_resultados_busca(resultado)
+        return
+
+    
+
+def buscar_hospede_por_id(lista_hospedes, id_hospede):
+    for cadastro in lista_hospedes:
+        if id_hospede == cadastro['id']:
+            return cadastro
+    return None
+
+
+
+def buscar_hospede_por_nome(lista_hospedes, nome):
+    nome = nome.strip().lower()
+    resultados = []
+    if not nome:
+        return resultados
+    for cadastro in lista_hospedes:
+        if nome in cadastro['nome'].lower():
+            resultados.append(cadastro)
+    return resultados
+
+
+
+def buscar_hospede_por_telefone(lista_hospedes, telefone):
+    telefone = normalizar_telefone(telefone)
+    resultados = []
+    if not validar_telefone(telefone):
+        return resultados
+    for cadastro in lista_hospedes:
+        if telefone == cadastro['telefone']:
+            resultados.append(cadastro)
+    return resultados
+
+
+
+def apresentar_resultados_busca(resultados):
+    if not resultados:
+        print("Nenhum hóspede encontrado.")
+    elif len(resultados) == 1:
+        mostrar_cadastro(resultados[0])
+    else:
+        listar_hospedes(resultados)
