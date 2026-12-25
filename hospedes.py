@@ -265,6 +265,7 @@ def buscar_hospede(lista_hospedes):
         opcao = input("\nSelecione uma opção: ").strip()
 
         if opcao == "0":
+            print("\nBusca cancelada.")
             return
         elif opcao == "1":
             id_hospede = solicitar_id()
