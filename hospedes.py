@@ -27,6 +27,7 @@ def menu_hospedes(lista_hospedes):
             buscar_hospede(lista_hospedes)
         elif opcao == "4":
             print("Opção selecionada: Atualizar hóspede")
+            atualizar_hospede(lista_hospedes)
         else:
             print("Opção inválida.")
 
@@ -109,7 +110,7 @@ def solicitar_nome():
 
 
 
-def solicitar_documento(lista_hospedes):
+def solicitar_documento(lista_hospedes, id_hospede_atual=None):
     while True:
         documento = input("\nDocumento: ").strip().upper()
 
@@ -119,7 +120,7 @@ def solicitar_documento(lista_hospedes):
 
         hospede_existente = buscar_hospede_por_documento(lista_hospedes, documento)
 
-        if hospede_existente is None:
+        if hospede_existente is None or hospede_existente['id'] == id_hospede_atual:
             return documento
         
         mostrar_cadastro(hospede_existente)
@@ -354,3 +355,48 @@ def apresentar_resultados_busca(resultados):
         mostrar_cadastro(resultados[0])
     else:
         listar_hospedes(resultados)
+
+
+
+
+
+def atualizar_hospede(lista_hospedes):
+    if not lista_hospedes:
+        print("Nenhum hóspede cadastrado.")
+        return
+    id_hospede = solicitar_id()
+    hospede_original = buscar_hospede_por_id(lista_hospedes, id_hospede)
+    if hospede_original is None:
+        print("Nenhum hóspede encontrado com esse identificador.")
+        return
+    hospede_provisorio = hospede_original.copy()
+    while True:
+        print("\n================================")
+        print("     ATUALIZAÇÃO DE HÓSPEDE")
+        print("================================")
+        mostrar_cadastro(hospede_provisorio)
+        print("\n1 - Alterar nome")
+        print("2 - Alterar documento")
+        print("3 - Alterar telefone")
+        print("4 - Confirmar alterações")
+        print("0 - Cancelar atualização")
+        opcao = input("\nSelecione uma opção: ").strip()
+
+        if opcao == "0":
+            print("\nAtualização cancelada.")
+            return
+        elif opcao == "1":
+            hospede_provisorio['nome'] = solicitar_nome()
+        elif opcao == "2":
+            hospede_provisorio['documento'] = solicitar_documento(lista_hospedes, hospede_provisorio['id'])
+        elif opcao == "3":
+            hospede_provisorio['telefone'] = solicitar_telefone()
+        elif opcao == "4":
+            if hospede_original == hospede_provisorio:
+                print("Nenhuma alteração realizada.")
+                return
+            hospede_original.update(hospede_provisorio)
+            print("Alteração realizada com sucesso.")
+            return
+        else:
+            print("Opção inválida.")
