@@ -84,6 +84,21 @@ def cadastrar_hospede(lista_hospedes):
 
 
 
+def solicitar_id():
+    while True:
+        id_hospede = input("\nInforme o ID: ").strip()
+
+        if not (id_hospede.isdigit() and id_hospede.isascii()):
+            print("ID inválido.")
+            continue
+        id_hospede = int(id_hospede)
+        if id_hospede <= 0:
+            print("ID inválido.")
+            continue
+        return id_hospede
+
+
+
 def solicitar_nome():
     while True:
         nome = input("\nNome completo: ").strip()
@@ -251,21 +266,12 @@ def buscar_hospede(lista_hospedes):
         if opcao == "0":
             return
         elif opcao == "1":
-            while True:
-                id_hospede = input("Informe o ID: ").strip()
-                if not (id_hospede.isdigit() and id_hospede.isascii()):
-                    print("ID inválido.")
-                    continue
-                id_hospede = int(id_hospede)
-                if id_hospede <= 0:
-                    print("ID inválido.")
-                    continue
-                hospede = buscar_hospede_por_id(lista_hospedes, id_hospede)
-                if hospede is None:
-                    resultado = []
-                else:
-                    resultado = [hospede]
-                break
+            id_hospede = solicitar_id()
+            hospede = buscar_hospede_por_id(lista_hospedes, id_hospede)
+            if hospede is None:
+                resultado = []
+            else:
+                resultado = [hospede]
         elif opcao == "2":
             while True:
                 documento = input("Informe o documento: ").strip().upper()
