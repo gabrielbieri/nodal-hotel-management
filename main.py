@@ -1,16 +1,14 @@
 import hospedes
 import quartos
 import hospedagens
+import interface
 
 def main():
 
     lista_hospedes = []
 
     while True:
-        print("\n================================")
-        print("      NODAL HOTEL MANAGEMENT")
-        print("================================")
-
+        interface.exibir_cabecalho("NODAL HOTEL MANAGEMENT")
         print("\n1 - Hóspedes")
         print("2 - Quartos")
         print("3 - Hospedagens")

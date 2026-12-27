@@ -1,8 +1,8 @@
+import interface
+
 def menu_hospedagens():
     while True:
-        print("\n================================")
-        print("  GERENCIAMENTO DE HOSPEDAGENS")
-        print("================================")
+        interface.exibir_cabecalho("GERENCIAMENTO DE HOSPEDAGENS")
 
         print("\n1 - Registrar hospedagem")
         print("2 - Consultar hospedagens ativas")

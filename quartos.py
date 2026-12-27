@@ -1,8 +1,8 @@
+import interface
+
 def menu_quartos():
     while True:
-        print("\n================================")
-        print("    GERENCIAMENTO DE QUARTOS")
-        print("================================")
+        interface.exibir_cabecalho("GERENCIAMENTO DE QUARTOS")
 
         print("\n1 - Cadastrar quarto")
         print("2 - Listar quartos")

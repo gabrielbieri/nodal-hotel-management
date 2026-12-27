@@ -1,8 +1,8 @@
+import interface
+
 def menu_hospedes(lista_hospedes):
     while True:
-        print("\n================================")
-        print("    GERENCIAMENTO DE HÓSPEDES")
-        print("================================")
+        interface.exibir_cabecalho("GERENCIAMENTO DE HÓSPEDES")
         print("\n1 - Cadastrar hóspede")
         print("2 - Listar hóspedes")
         print("3 - Buscar hóspede")
@@ -32,9 +32,7 @@ def menu_hospedes(lista_hospedes):
 
 def cadastrar_hospede(lista_hospedes):
     while True:
-        print("\n================================")
-        print("      CADASTRO DE HÓSPEDES")
-        print("================================")
+        interface.exibir_cabecalho("CADASTRO DE HÓSPEDES")
 
         nome = solicitar_nome()
         documento = solicitar_documento(lista_hospedes)
@@ -50,9 +48,7 @@ def cadastrar_hospede(lista_hospedes):
         }
 
         while True:
-            print("\n================================")
-            print("       REVISÃO DO CADASTRO")
-            print("================================")
+            interface.exibir_cabecalho("REVISÃO DO CADASTRO")
             mostrar_cadastro(cadastro)
             print("\n1 - Confirmar cadastro")
             print("2 - Alterar informações")
@@ -236,9 +232,7 @@ def listar_hospedes(lista_hospedes):
         print("\nNão há registros encontrados.")
         return
 
-    print("\n================================================================")
-    print("                    HÓSPEDES CADASTRADOS")
-    print("================================================================")
+    interface.exibir_cabecalho("HÓSPEDES CADASTRADOS", 64)
     print(f"\n{'ID':<5}{'Nome':<30}{'Documento':<14}{'Telefone':<15}")
     print("-" * 64)
 
@@ -259,9 +253,7 @@ def buscar_hospede(lista_hospedes):
         return
 
     while True:
-        print("\n================================")
-        print("       BUSCA DE HÓSPEDES")
-        print("================================")
+        interface.exibir_cabecalho("BUSCA DE HÓSPEDES")
         print("\n1 - Buscar por identificador")
         print("2 - Buscar por documento")
         print("3 - Buscar por nome")
@@ -389,9 +381,7 @@ def atualizar_hospede(lista_hospedes):
     hospede_provisorio = hospede_original.copy()
 
     while True:
-        print("\n================================")
-        print("     ATUALIZAÇÃO DE HÓSPEDE")
-        print("================================")
+        interface.exibir_cabecalho("ATUALIZAÇÃO DE HÓSPEDE")
         mostrar_cadastro(hospede_provisorio)
         print("\n1 - Alterar nome")
         print("2 - Alterar documento")
