@@ -269,10 +269,7 @@ def buscar_hospede(lista_hospedes):
             id_hospede = solicitar_id()
             hospede = buscar_hospede_por_id(lista_hospedes, id_hospede)
 
-            if hospede is None:
-                resultado = []
-            else:
-                resultado = [hospede]
+            resultado = padronizar_resultado_busca(hospede)
         elif opcao == "2":
             while True:
                 documento = input("Informe o documento: ").strip().upper()
@@ -286,10 +283,7 @@ def buscar_hospede(lista_hospedes):
                     documento,
                 )
 
-                if hospede is None:
-                    resultado = []
-                else:
-                    resultado = [hospede]
+                resultado = padronizar_resultado_busca(hospede)
                 break
         elif opcao == "3":
             while True:
@@ -302,18 +296,12 @@ def buscar_hospede(lista_hospedes):
                 resultado = buscar_hospede_por_nome(lista_hospedes, nome)
                 break
         elif opcao == "4":
-            while True:
-                telefone = normalizar_telefone(input("Informe o telefone: "))
+            telefone = solicitar_telefone()
 
-                if not validar_telefone(telefone):
-                    print("Telefone inválido.")
-                    continue
-
-                resultado = buscar_hospede_por_telefone(
-                    lista_hospedes,
-                    telefone,
-                )
-                break
+            resultado = buscar_hospede_por_telefone(
+                lista_hospedes,
+                telefone,
+            )
         else:
             print("Opção inválida.")
             continue
@@ -413,3 +401,10 @@ def atualizar_hospede(lista_hospedes):
             return
         else:
             print("Opção inválida.")
+
+
+def padronizar_resultado_busca(hospede):
+    if hospede is None:
+        return []
+
+    return [hospede]
