@@ -104,7 +104,7 @@ def solicitar_nome():
 
 def solicitar_documento(lista_hospedes, id_hospede_atual=None):
     while True:
-        documento = input("\nDocumento: ").strip().upper()
+        documento = normalizar_documento(input("\nDocumento: "))
 
         if not validar_documento(documento):
             print("Documento inválido. Use o formato DOC-001.")
@@ -157,8 +157,12 @@ def validar_nome(nome):
     return len(apenas_letras) >= 2 and apenas_letras.isalpha()
 
 
+def normalizar_documento(documento):
+    return documento.strip().upper()
+
+
 def validar_documento(documento):
-    documento = documento.strip().upper()
+    documento = normalizar_documento(documento)
 
     if len(documento) != 7:
         return False
@@ -188,7 +192,7 @@ def validar_telefone(telefone):
 
 
 def buscar_hospede_por_documento(lista_hospedes, documento):
-    documento = documento.strip().upper()
+    documento = normalizar_documento(documento)
 
     for hospede in lista_hospedes:
         if hospede["documento"] == documento:
@@ -272,7 +276,7 @@ def buscar_hospede(lista_hospedes):
             resultado = padronizar_resultado_busca(hospede)
         elif opcao == "2":
             while True:
-                documento = input("Informe o documento: ").strip().upper()
+                documento = normalizar_documento(input("\nInforme o documento: "))
 
                 if not validar_documento(documento):
                     print("Documento inválido.")
