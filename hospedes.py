@@ -216,16 +216,14 @@ def alterar_campo_cadastro(cadastro, lista_hospedes):
 
         opcao = input("\nSelecione a opção: ").strip()
 
-        if opcao == "1":
-            cadastro["nome"] = solicitar_nome()
+        if opcao == "0":
             return
-        elif opcao == "2":
-            cadastro["documento"] = solicitar_documento(lista_hospedes)
-            return
-        elif opcao == "3":
-            cadastro["telefone"] = solicitar_telefone()
-            return
-        elif opcao == "0":
+        elif opcao in ("1", "2", "3"):
+            alterar_campo_hospede(
+                cadastro,
+                opcao,
+                lista_hospedes,
+            )
             return
         else:
             print("Opção inválida.")
@@ -386,15 +384,13 @@ def atualizar_hospede(lista_hospedes):
         if opcao == "0":
             print("\nAtualização cancelada.")
             return
-        elif opcao == "1":
-            hospede_provisorio["nome"] = solicitar_nome()
-        elif opcao == "2":
-            hospede_provisorio["documento"] = solicitar_documento(
+        elif opcao in ("1", "2", "3"):
+            alterar_campo_hospede(
+                hospede_provisorio,
+                opcao,
                 lista_hospedes,
                 hospede_provisorio["id"],
             )
-        elif opcao == "3":
-            hospede_provisorio["telefone"] = solicitar_telefone()
         elif opcao == "4":
             if hospede_original == hospede_provisorio:
                 print("Nenhuma alteração realizada.")
@@ -412,3 +408,20 @@ def padronizar_resultado_busca(hospede):
         return []
 
     return [hospede]
+
+
+def alterar_campo_hospede(
+    cadastro,
+    opcao,
+    lista_hospedes,
+    id_hospede_atual=None,
+):
+    if opcao == "1":
+        cadastro["nome"] = solicitar_nome()
+    elif opcao == "2":
+        cadastro["documento"] = solicitar_documento(
+            lista_hospedes,
+            id_hospede_atual,
+        )
+    elif opcao == "3":
+        cadastro["telefone"] = solicitar_telefone()
