@@ -115,9 +115,9 @@ def solicitar_documento(lista_hospedes, id_hospede_atual=None):
             documento,
         )
 
-        if (
-            hospede_existente is None
-            or hospede_existente["id"] == id_hospede_atual
+        if documento_disponivel(
+            hospede_existente,
+            id_hospede_atual,
         ):
             return documento
 
@@ -425,3 +425,13 @@ def alterar_campo_hospede(
         )
     elif opcao == "3":
         cadastro["telefone"] = solicitar_telefone()
+
+
+def documento_disponivel(
+    hospede_existente,
+    id_hospede_atual=None,
+):
+    return (
+        hospede_existente is None
+        or hospede_existente["id"] == id_hospede_atual
+    )
